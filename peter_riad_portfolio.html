@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peter Riad — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f9f8f6;
+      color: #1a1a18;
+      min-height: 100vh;
+      padding: 3rem 1.5rem;
+    }
+
+    .port {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 0.5px solid #e0deda;
+      padding: 3rem 3rem 3.5rem;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 0.5px solid #e0deda;
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #888780;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .name {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 42px;
+      font-weight: 500;
+      color: #1a1a18;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .name em {
+      font-style: normal;
+      color: #1a1a18;
+    }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1efe8;
+      border: 0.5px solid #e0deda;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: #5f5e5a;
+      white-space: nowrap;
+      margin-top: 6px;
+    }
+
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #1D9E75;
+      flex-shrink: 0;
+    }
+
+    .hook {
+      font-size: 15.5px;
+      color: #1a1a18;
+      font-weight: 400;
+      line-height: 1.65;
+      margin-top: 1.25rem;
+      max-width: 580px;
+      border-left: 2px solid #1D9E75;
+      padding-left: 14px;
+    }
+
+    .bio {
+      font-size: 13px;
+      color: #5f5e5a;
+      margin-top: 0.85rem;
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* Metrics */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 1.75rem;
+    }
+
+    .metric {
+      background: #f1efe8;
+      border-radius: 8px;
+      padding: 14px 16px;
+      border: 0.5px solid #e0deda;
+    }
+
+    .metric-val {
+      font-size: 22px;
+      font-weight: 500;
+      color: #1a1a18;
+      line-height: 1.2;
+      font-family: 'DM Serif Display', serif;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: #888780;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #888780;
+      margin-bottom: 1rem;
+    }
+
+    .sub-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888780;
+      margin-bottom: 6px;
+      margin-top: 1rem;
+    }
+
+    /* Case studies */
+    .case-studies {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 2.5rem;
+    }
+
+    .case-card {
+      background: #ffffff;
+      border: 0.5px solid #e0deda;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.15s;
+    }
+
+    .case-card:hover { border-color: #b4b2a9; }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .case-num {
+      font-size: 11px;
+      font-weight: 500;
+      color: #888780;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .case-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: #1a1a18;
+      font-weight: 400;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 0.5px solid #e0deda;
+      color: #5f5e5a;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .case-context {
+      font-size: 13px;
+      color: #5f5e5a;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .flow-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .flow-step {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .flow-step.before {
+      background: #f1efe8;
+      color: #5f5e5a;
+      border: 0.5px solid #e0deda;
+    }
+
+    .flow-step.after {
+      background: #E1F5EE;
+      color: #0F6E56;
+      border: 0.5px solid #5DCAA5;
+    }
+
+    .flow-arrow { font-size: 11px; color: #b4b2a9; }
+
+    /* Results */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #5f5e5a;
+      line-height: 1.5;
+    }
+
+    .result-bullet {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #1D9E75;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    /* Bottom grid */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .bottom-card {
+      background: #ffffff;
+      border: 0.5px solid #e0deda;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .skills-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 0.75rem; }
+
+    .skill-tag {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #f1efe8;
+      border: 0.5px solid #e0deda;
+      color: #5f5e5a;
+    }
+
+    .tool-tag {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #f1efe8;
+      border: 0.5px solid #e0deda;
+      color: #5f5e5a;
+      font-family: 'Courier New', monospace;
+    }
+
+    .work-list { list-style: none; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 8px; }
+
+    .work-list li {
+      font-size: 12.5px;
+      color: #5f5e5a;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .work-list li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #b4b2a9;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: #888780;
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid #e0deda;
+    }
+
+    @media (max-width: 620px) {
+      .port { padding: 2rem 1.5rem; }
+      .metrics-row { grid-template-columns: repeat(2, 1fr); }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr; }
+      .header-top { flex-direction: column; }
+      .name { font-size: 32px; }
+      .bottom-card[style] { grid-column: span 1 !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="port">
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <p class="tagline">Operations · Systems · Automation</p>
+        <h1 class="name">Peter <em>Riad</em></h1>
+      </div>
+      <span class="location-badge"><span class="dot"></span> Raleigh, NC · Remote / Hybrid</span>
+    </div>
+
+    <p class="hook">Driving $5M+ in cost savings and scaling global financial systems through automation, data, and operational design.</p>
+
+    <p class="bio">Operations and systems leader with 9+ years scaling financial platforms and driving enterprise efficiency across global teams in fintech and capital markets. Trusted by UBS, Barclays, Nomura, and Morgan Stanley.</p>
+
+    <div class="metrics-row">
+      <div class="metric">
+        <div class="metric-val">$5M+</div>
+        <div class="metric-label">Cost savings delivered</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">1,200+</div>
+        <div class="metric-label">Analyst hours eliminated annually</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">99.8%</div>
+        <div class="metric-label">SLA compliance across global ops</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">$500B+</div>
+        <div class="metric-label">In client exposure supported</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">Selected impact & systems built</p>
+
+  <div class="case-studies">
+
+    <div class="case-card">
+      <div class="case-header">
+        <div>
+          <p class="case-num">Case 01</p>
+          <h3 class="case-title">Automation & Workflow Transformation</h3>
+        </div>
+        <span class="tag">Process automation</span>
+      </div>
+
+      <p class="sub-label">Context</p>
+      <p class="case-context">Manual reconciliation, reporting, and exception handling created bottlenecks, increased error rates, and limited scalability across global teams.</p>
+
+      <p class="sub-label">System transformation</p>
+      <div class="flow-line">
+        <span class="flow-step before">Manual reconciliation</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step before">Spreadsheet consolidation</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step before">Error-prone reporting</span>
+      </div>
+      <div class="flow-line">
+        <span class="flow-step after">Automated processing</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step after">Validated outputs</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step after">Scalable reporting</span>
+      </div>
+
+      <p class="sub-label">Business impact</p>
+      <div class="results-grid">
+        <div class="result-item"><span class="result-bullet"></span><span>Eliminated 1,200+ analyst hours annually</span></div>
+        <div class="result-item"><span class="result-bullet"></span><span>Reduced reporting errors by up to 50%</span></div>
+        <div class="result-item"><span class="result-bullet"></span><span>70%+ improvement in operational efficiency</span></div>
+        <div class="result-item"><span class="result-bullet"></span><span>Removed reliance on manual processes</span></div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-header">
+        <div>
+          <p class="case-num">Case 02</p>
+          <h3 class="case-title">AI-Powered Knowledge System</h3>
+        </div>
+        <span class="tag">AI enablement</span>
+      </div>
+
+      <p class="sub-label">Context</p>
+      <p class="case-context">Operational knowledge was fragmented across teams, leading to inconsistent execution, slower onboarding, and heavy reliance on subject matter experts.</p>
+
+      <p class="sub-label">System transformation</p>
+      <div class="flow-line">
+        <span class="flow-step before">SOPs scattered across teams</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step before">Knowledge locked in SMEs</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step before">Inconsistent execution</span>
+      </div>
+      <div class="flow-line">
+        <span class="flow-step after">Centralized knowledge base</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step after">AI-assisted search</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step after">Faster onboarding</span>
+      </div>
+
+      <p class="sub-label">Business impact</p>
+      <div class="results-grid">
+        <div class="result-item"><span class="result-bullet"></span><span>Standardized knowledge across global teams</span></div>
+        <div class="result-item"><span class="result-bullet"></span><span>Improved onboarding speed and consistency</span></div>
+        <div class="result-item"><span class="result-bullet"></span><span>Reduced dependency on SMEs</span></div>
+        <div class="result-item"><span class="result-bullet"></span><span>Enabled faster issue resolution</span></div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-header">
+        <div>
+          <p class="case-num">Case 03</p>
+          <h3 class="case-title">Global Operations Leadership & Scale</h3>
+        </div>
+        <span class="tag">Operations leadership</span>
+      </div>
+
+      <p class="sub-label">Context</p>
+      <p class="case-context">Led global BPaaS and financial operations across AMER, EMEA, and APAC supporting 25+ exchanges and 50+ institutional clients.</p>
+
+      <p class="sub-label">System transformation</p>
+      <div class="flow-line">
+        <span class="flow-step after">50+ Clients</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step before">Trading Platforms</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step before">Ops Teams</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step before">Risk & Reporting</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step after">Client Delivery</span>
+      </div>
+
+      <p class="sub-label">Business impact</p>
+      <div class="results-grid">
+        <div class="result-item"><span class="result-bullet"></span><span>300K+ monthly transactions managed</span></div>
+        <div class="result-item"><span class="result-bullet"></span><span>99.8% SLA compliance maintained</span></div>
+        <div class="result-item"><span class="result-bullet"></span><span>100% retention of key institutional clients</span></div>
+        <div class="result-item"><span class="result-bullet"></span><span>$5M+ in cost savings delivered</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-grid">
+    <div class="bottom-card">
+      <p class="section-label">Core strengths</p>
+      <div class="skills-list">
+        <span class="skill-tag">Process automation</span>
+        <span class="skill-tag">SQL & data analysis</span>
+        <span class="skill-tag">Workflow optimization</span>
+        <span class="skill-tag">Systems design</span>
+        <span class="skill-tag">Cross-functional leadership</span>
+        <span class="skill-tag">AI enablement</span>
+        <span class="skill-tag">Operational scaling</span>
+        <span class="skill-tag">Risk & regulatory alignment</span>
+      </div>
+    </div>
+
+    <div class="bottom-card">
+      <p class="section-label">Tools & stack</p>
+      <div class="skills-list">
+        <span class="tool-tag">SQL</span>
+        <span class="tool-tag">Excel VBA</span>
+        <span class="tool-tag">Power BI</span>
+        <span class="tool-tag">Salesforce</span>
+        <span class="tool-tag">SharePoint</span>
+        <span class="tool-tag">M365 Copilot</span>
+        <span class="tool-tag">ChatGPT</span>
+        <span class="tool-tag">Claude</span>
+        <span class="tool-tag">Perplexity</span>
+      </div>
+    </div>
+
+    <div class="bottom-card" style="grid-column: span 2;">
+      <p class="section-label">How I work</p>
+      <ul class="work-list">
+        <li>Focus on measurable impact, not activity — every initiative is tied to a concrete outcome</li>
+        <li>Design systems that scale across teams, time zones, and organizational complexity</li>
+        <li>Bridge business, data, and technical stakeholders to drive aligned execution</li>
+        <li>Prioritize clarity, speed, and operational resilience in every build</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="footer-note">Open to remote, hybrid, or local roles · Raleigh, NC</p>
+
+</div>
+</body>
+</html>
